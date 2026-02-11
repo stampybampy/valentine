@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Be My Valentine</title>
+  <style>
+    :root {
+      --bg1: #fff0f5;
+      --bg2: #ffd9e8;
+      --text: #9b1144;
+      --yes: #ff2f7f;
+      --no: #8f8f8f;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: "Arial Black", "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, var(--bg1) 0%, var(--bg2) 100%);
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 10px;
+      color: rgba(255, 62, 136, 0.55);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(108vh) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 390px);
+      background: rgba(255, 255, 255, 0.7);
+      border: 2px solid rgba(255, 47, 127, 0.25);
+      border-radius: 20px;
+      padding: 26px 18px;
+      text-align: center;
+      backdrop-filter: blur(3px);
+      box-shadow: 0 12px 35px rgba(155, 17, 68, 0.15);
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 5.5vw, 2rem);
+      line-height: 1.25;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 900;
+    }
+
+    .actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      min-height: 68px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 220ms ease, padding 220ms ease, font-size 220ms ease, opacity 220ms ease;
+      min-width: 90px;
+    }
+
+    #yesBtn {
+      background: var(--yes);
+      padding: 12px 20px;
+      box-shadow: 0 8px 18px rgba(255, 47, 127, 0.34);
+    }
+
+    #noBtn {
+      background: var(--no);
+      padding: 12px 20px;
+    }
+
+    .success {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .success img {
+      display: block;
+      width: min(260px, 78vw);
+      margin: 14px auto 0;
+      border-radius: 14px;
+      border: 3px solid rgba(255, 47, 127, 0.36);
+      box-shadow: 0 10px 26px rgba(155, 17, 68, 0.22);
+    }
+
+    .hide {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <main class="card">
+    <section id="questionSection">
+      <h1>NAYANI UR THE CUTEST THING, WILL U BE MY VALENTINE</h1>
+      <div class="actions">
+        <button id="yesBtn" type="button">Yes</button>
+        <button id="noBtn" type="button">No</button>
+      </div>
+    </section>
+
+    <section id="successSection" class="success" aria-live="polite">
+      <h2>I KNEW U COULDNT RESIST SIDDYS WORLD</h2>
+      <img src="https://media1.tenor.com/m/39pkNefFyyYAAAAd/cat-kiss.gif" alt="Cat giving a kiss" />
+      <p style="margin: 14px 0 0; font-weight: 900; font-size: 1rem;">
+        please fill out the form below to recieve your price
+      </p>
+      <p style="margin: 8px 0 0;">
+        <a href="https://forms.gle/9PCEgrjkHqJAr7mv6" target="_blank" rel="noopener noreferrer" style="color: #c01953; font-weight: 800; text-decoration: none; border-bottom: 2px solid rgba(192,25,83,0.35);">
+          https://forms.gle/9PCEgrjkHqJAr7mv6
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const hearts = document.getElementById('hearts');
+    for (let i = 0; i < 55; i += 1) {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = '❤';
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.animationDuration = `${5 + Math.random() * 6}s`;
+      heart.style.animationDelay = `${Math.random() * 6}s`;
+      heart.style.opacity = `${0.35 + Math.random() * 0.65}`;
+      hearts.appendChild(heart);
+    }
+
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const questionSection = document.getElementById('questionSection');
+    const successSection = document.getElementById('successSection');
+
+    const noTexts = [
+      'Try again',
+      'Please',
+      'Nooo',
+      'Are you sure?',
+      'Think once more',
+      'Come on',
+      'Last chance'
+    ];
+
+    let noClicks = 0;
+
+    noBtn.addEventListener('click', () => {
+      noClicks += 1;
+
+      const nextSize = 1 + noClicks * 0.22;
+      yesBtn.style.transform = `scale(${Math.min(nextSize, 2.6)})`;
+      yesBtn.style.padding = `${12 + noClicks * 2}px ${20 + noClicks * 5}px`;
+      yesBtn.style.fontSize = `${1 + noClicks * 0.07}rem`;
+
+      const shrink = Math.max(0.4, 1 - noClicks * 0.13);
+      noBtn.style.transform = `scale(${shrink})`;
+      noBtn.style.opacity = `${Math.max(0.25, 1 - noClicks * 0.1)}`;
+      noBtn.textContent = noTexts[(noClicks - 1) % noTexts.length];
+    });
+
+    yesBtn.addEventListener('click', () => {
+      questionSection.classList.add('hide');
+      successSection.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
